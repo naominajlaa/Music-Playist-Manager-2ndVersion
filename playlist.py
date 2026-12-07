@@ -1,47 +1,96 @@
 class myPlaylist:
-    #Array (list): menyimpan semua data lagu dalam playlist.
-    def __init__(self):
+    def __init__(self, filename="playlist.txt"):
+        self.filename = filename
         self.songs = []
         self.loadData()
 
     def loadData(self):
+        self.songs = []
+
         try:
-            with open("playlist.txt", "r", encoding="utf-8") as file:
+            with open(self.filename, "r", encoding="utf-8") as file:
                 for line in file:
                     data = line.strip().split("|")
 
-                    if len(data) == 3:
-                        song = {
-                            "title": data[0],
-                            "artist": data[1],
-                            "duration": int(data[2])
-                        }
-                        self.songs.append(song)
+                    try:
+                        if len(data) == 4:
+                            self.songs.append({
+                                "title": data[0],
+                                "artist": data[1],
+                                "genre": data[2],
+                                "duration": int(data[3])
+                            })
+
+                        elif len(data) == 3:
+                            self.songs.append({
+                                "title": data[0],
+                                "artist": data[1],
+                                "genre": "Lainnya",
+                                "duration": int(data[2])
+                            })
+
+                    except ValueError:
+                        continue
+
         except FileNotFoundError:
-            with open("playlist.txt", "w", encoding="utf-8"):
-                pass
+            open(self.filename, "w", encoding="utf-8").close()
+
+    def saveData(self):
+        with open(self.filename, "w", encoding="utf-8") as file:
+            for song in self.songs:
+                file.write(
+                    f"{song['title']}|{song['artist']}|"
+                    f"{song['genre']}|{song['duration']}\n"
+                )
+
     def convertSecondsToMinutes(self, seconds):
-            minutes = seconds // 60
-            remaining_seconds = seconds % 60
-            return f"{minutes:02d}:{remaining_seconds:02d}"
+        minutes = seconds // 60
+        remaining_seconds = seconds % 60
 
-    def addSong(self, song, artist, duration):
+        return f"{minutes:02d}:{remaining_seconds:02d}"
+
+    def addSong(self, title, artist, genre, duration):
         song_data = {
-            'title': song,
-            'artist': artist,
-            'duration': duration
+            "title": title,
+            "artist": artist,
+            "genre": genre,
+            "duration": duration
         }
-           # Menambahkan data lagu ke array/list.
-        self.songs.append(song_data)
 
-    def removeSong(self, song):
-        for i, song_data in enumerate(self.songs):
-            if song_data['title'].lower() == song.lower():
+        self.songs.append(song_data)
+        self.saveData()
+
+    def removeSong(self, title):
+        for i, song in enumerate(self.songs):
+            if song["title"].lower() == title.lower():
                 del self.songs[i]
+                self.saveData()
                 return True
+
         return False
 
     def viewPlaylist(self):
-        print("\n===== MY PLAYLIST =====")
-        for i, song_data in enumerate(self.songs, start=1):
-            print(f"{i}. {song_data['title']} - {song_data['artist']} - {self.convertSecondsToMinutes(song_data['duration'])}")
+        print("\n========== MY PLAYLIST ==========")
+
+        if not self.songs:
+            print("Playlist masih kosong.")
+            return
+
+        for i, song in enumerate(self.songs, start=1):
+            duration = self.convertSecondsToMinutes(
+                song["duration"]
+            )
+
+            print(f"{i}. {song['title']}")
+            print(f"   Artis  : {song['artist']}")
+            print(f"   Genre  : {song['genre']}")
+            print(f"   Durasi : {duration}")
+
+        print("---------------------------------")
+        print(f"Total lagu: {len(self.songs)}")
+
+    def getSong(self, number):
+        if 1 <= number <= len(self.songs):
+            return self.songs[number - 1]
+
+        return None
