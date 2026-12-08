@@ -1,16 +1,13 @@
 from playlist import myPlaylist
 from linkedlisted_queue import Queue
-from set import FavoriteSongs
+from set import Set
 from stack import Stack
 
-
-# Membuat objek dari setiap class
 playlist = myPlaylist()
 queue = Queue()
-favorites = FavoriteSongs()
+favorites = Set()
 history = Stack()
 
-# Menu utama
 while True:
     print("\n========================================")
     print("        MUSIC PLAYLIST MANAGER")
@@ -47,7 +44,6 @@ while True:
         duration = (menit * 60) + detik
 
         playlist.addSong(title, artist, genre, duration)
-
         print("Lagu berhasil ditambahkan!")
 
     # 3. Hapus Lagu
@@ -110,7 +106,7 @@ while True:
 
     # 10. Lihat Riwayat Pemutaran
     elif pilihan == "10":
-        history.display()
+        history.displayStack()
 
     # 11. Hapus Riwayat Terakhir
     elif pilihan == "11":

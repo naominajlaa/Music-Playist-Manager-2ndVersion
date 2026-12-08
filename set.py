@@ -1,13 +1,10 @@
-class FavoriteSongs:
-    # Mengelola daftar judul lagu favorit m
+class Set:
     def __init__(self):
         self.favorites = set()
 
     # Menambahkan judul lagu dari data lagu jika belum ada di daftar.
     def addFavorite(self, song):
         title = song["title"]
-
-        # Perbandingan tanpa membedakan huruf besar dan kecil.
         if title.lower() in {
             item.lower() for item in self.favorites
         }:
@@ -26,7 +23,7 @@ class FavoriteSongs:
 
         print("Lagu tidak ditemukan di daftar favorit.")
 
-    # Menampilkan lagu favorit secara alfabetis beserta jumlahnya.
+    # Menampilkan lagu favorit 
     def displayFavorite(self):
         print("\n========== FAVORITE SONGS ==========")
 
@@ -38,6 +35,5 @@ class FavoriteSongs:
             sorted(self.favorites), start=1
         ):
             print(f"{nomor}. {title}")
-
         print("------------------------------------")
         print(f"Total lagu favorit: {len(self.favorites)}")

@@ -1,9 +1,14 @@
 class Stack:
     def __init__(self):
         self.history = []
+        self.kapasitas = 5
 
     # Menambahkan riwayat lagu
     def push(self, song):
+        if len(self.history) == self.kapasitas:
+            print("Riwayat lagu penuh! Maksimal hanya 5 lagu.")
+            return
+
         self.history.append(song)
         print("Lagu masuk ke riwayat!")
 
@@ -27,8 +32,8 @@ class Stack:
     def isEmpty(self):
         return len(self.history) == 0
 
-   # Menampilkan riwayat lagu
-    def display(self):
+    # Menampilkan riwayat lagu
+    def displayStack(self):
         print("\n=== RIWAYAT LAGU ===")
 
         if self.isEmpty():
@@ -48,4 +53,4 @@ class Stack:
             nomor += 1
 
         print("====================")
-        print(f"Total lagu: {nomor - 1}")
+        print(f"Total lagu: {nomor - 1}/{self.kapasitas}")
