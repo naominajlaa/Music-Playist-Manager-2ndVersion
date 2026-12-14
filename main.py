@@ -2,11 +2,14 @@ from playlist import myPlaylist
 from linkedlisted_queue import Queue
 from set import Set
 from stack import Stack
+from graph_tree import PlaylistTree
 
 playlist = myPlaylist()
 queue = Queue()
 favorites = Set()
 history = Stack()
+playlistTree = PlaylistTree()
+playlistTree.buildFromPlaylist(playlist.songs)
 
 while True:
     print("\n========================================")
@@ -23,6 +26,7 @@ while True:
     print("9.  Lihat Lagu Favorit")
     print("10. Lihat Riwayat Pemutaran")
     print("11. Hapus Riwayat Terakhir")
+    print("12. Lihat Struktur Playlist")
     print("0.  Keluar")
     print("========================================")
 
@@ -111,6 +115,11 @@ while True:
     # 11. Hapus Riwayat Terakhir
     elif pilihan == "11":
         history.pop()
+
+    # 12. Lihat Struktur Hierarki Playlist
+    elif pilihan == "12":
+        playlistTree.buildFromPlaylist(playlist.songs)
+        playlistTree.display()
 
     # 0. Keluar
     elif pilihan == "0":

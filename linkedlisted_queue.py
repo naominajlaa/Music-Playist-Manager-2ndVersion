@@ -30,7 +30,7 @@ class Queue:
     # Menghapus lagu dari antrean
     def dequeue(self):
         if self.isEmpty():
-            raise IndexError("Queue masih kosong")
+            return None
 
         song = self.front.data
         self.front = self.front.next

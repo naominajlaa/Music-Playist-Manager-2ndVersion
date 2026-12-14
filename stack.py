@@ -5,7 +5,7 @@ class Stack:
 
     # Menambahkan riwayat lagu
     def push(self, song):
-        if len(self.history) == self.kapasitas:
+        if len(self.history) >= self.kapasitas:
             print("Riwayat lagu penuh! Maksimal hanya 5 lagu.")
             return
 
